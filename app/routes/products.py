@@ -70,10 +70,9 @@ async def get_products(
                 "description": p.description or "",
                 "price": float(p.price) if p.price else 0,
                 "category": p.category or "",
+                "for_conditions": p.for_conditions if isinstance(p.for_conditions, list) else [],
                 "image_url": p.image_url or "",
-                "for_conditions": p.for_conditions or [],
-                "ingredients": p.ingredients or "",
-                "usage": p.usage or ""
+                "product_url": p.product_url or ""
             }
             for p in products
         ]
@@ -146,7 +145,8 @@ async def get_cart(
                     "description": product.description or "",
                     "price": float(product.price) if product.price else 0,
                     "category": product.category or "",
-                    "image_url": product.image_url or ""
+                    "image_url": product.image_url or "",
+                    "product_url": product.product_url or ""
                 }
                 item_total = product_dict["price"] * item["quantity"]
                 enriched_items.append({
@@ -259,20 +259,20 @@ async def get_product(product_id: str, db: Session = Depends(get_db)):
         if not product:
             raise HTTPException(status_code=404, detail="Produk tidak ditemukan")
         
+        product_dict = {
+                    "id": str(product.id),
+                    "name": product.name,
+                    "description": product.description or "",
+                    "price": float(product.price) if product.price else 0,
+                    "category": product.category or "",
+                    "image_url": product.image_url or "",
+                    "product_url": product.product_url or ""
+                }
+        
         return {
             "success": True,
-            "product": {
-                "id": str(product.id),
-                "name": product.name,
-                "description": product.description or "",
-                "price": float(product.price) if product.price else 0,
-                "category": product.category or "",
-                "image_url": product.image_url or "",
-                "for_conditions": product.for_conditions or [],
-                "ingredients": product.ingredients or "",
-                "usage": product.usage or ""
-            }
-        }
+            "product": product_dict
+                }
         
     except HTTPException:
         raise

@@ -52,12 +52,9 @@ class Product(Base):
     description = Column(Text)
     price = Column(Numeric(10, 2), default=0)
     category = Column(Text, index=True)
+    for_conditions = Column(JSON)  # Store as JSON array of condition strings
     image_url = Column(Text)
-    for_conditions = Column(Text)  # comma-separated
-    ingredients = Column(Text)
-    usage = Column(Text)
-    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
-    updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+    product_url = Column(Text)  # Shopee or other product listing URL
     
     def __repr__(self):
         return f"<Product(id={self.id}, name='{self.name}', category='{self.category}')>"
