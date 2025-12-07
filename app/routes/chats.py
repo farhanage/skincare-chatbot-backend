@@ -327,7 +327,7 @@ async def send_message(
         history = chat_service.get_chat_history(db, chat_id, limit=10)
         
         # Get available products for recommendations
-        products = db.query(Product).limit(50).all()
+        products = db.query(Product).all()
         product_list = [
             {
                 "id": p.id,
@@ -389,9 +389,7 @@ async def create_guest_chat(
         # Get AI response
         ai_response = await chatbot_service.get_response(
             user_message=request.text,
-            chat_history=[],
-            disease_context=request.disease_context,
-            available_products=[]
+            disease_context=request.disease_context
         )
         
         return {
